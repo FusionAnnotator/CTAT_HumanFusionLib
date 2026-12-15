@@ -7,7 +7,7 @@ package DepMap;
 ## Input: the gzipped OmicsFusionFiltered csv. Model.csv.gz (DepMap model
 ## annotations) must sit in the same directory; it names the cell lines.
 ##
-## Only rows with IsDefaultEntryForModel = Yes are used. Fusions are keyed
+## Only rows with IsDefaultEntryForModel = Yes and FFPM >= $MIN_FFPM are used. Fusions are keyed
 ## Gene1--Gene2 (5'--3'), not by CanonicalFusionName, which is alphabetical.
 ## Annotation (token DepMap26Q3): sorted unique cell line names, comma-delimited,
 ## using CCLEName, or StrippedCellLineName_LINEAGE when CCLEName is empty.
@@ -20,6 +20,10 @@ use strict;
 use warnings;
 use Carp;
 use File::Basename;
+
+## minimum fusion expression (fusion fragments per million total RNA-seq
+## fragments); 26Q3 includes many weakly supported calls below this.
+our $MIN_FFPM = 0.1;
 
 sub load_data {
     my ($annotations_href, $fusions_file) = @_;
@@ -34,6 +38,7 @@ sub load_data {
     my $reader = &_csv_reader($fusions_file);
     while (my $row = $reader->()) {
         next unless ($row->{IsDefaultEntryForModel} eq 'Yes');
+        next unless ($row->{FFPM} =~ /\d/ && $row->{FFPM} >= $MIN_FFPM);
         my $model_id = $row->{ModelID};
         my ($gene1) = split(/\s+/, $row->{Gene1});
         my ($gene2) = split(/\s+/, $row->{Gene2});
