@@ -15,7 +15,7 @@ data/ChimerDB/ChimerKB.fusions	loaders/ChimerKB.pm
 data/ChimerDB/ChimerPub.fusions	loaders/ChimerPub.pm
 data/ChimerDB/ChimerSeq.fusions	loaders/ChimerSeq.pm
 data/Yoshihara.Oncogene2014.TCGA_recurrent_fusions.txt	loaders/Yoshihara_TCGA_fusions.pm
-data/mitelman_db_recurrent_summary.txt	loaders/mitelman_db.pm
+data/mitelman_recab_summary.Oct2026.tsv	loaders/mitelman_db.pm
 data/cosmic_fusion_list.txt	loaders/cosmic_fusions.pm
 data/chimerdb_omim_disease_genes.txt	loaders/chimerdb_omim_disease_genes.pm
 data/chimerdb_pubmed_chims.txt	loaders/chimerdb_pubmed_chims.pm
