@@ -1,0 +1,15 @@
+# Fusions in the earlier Mitelman summary (mitelman_db_recurrent_summary.txt) absent from the Oct 2026 RECAB
+# and without another free-pass annotation; retained as Mitelman. Counts are Mitelman row counts.
+FOXP1--IGHA2	DLBL=2
+IGH--MIR125B1	ALL=2
+IGK--PVT1	BL=2
+IGL--PVT1	BL=2
+LPP--C12ORF9	Lip=2
+MALAT1--TFEB	CA_ad=2
+PVT1--WWOX	MM=28
+PVT1--ZCCHC7	DLBL=2
+RIC3--TRBC1	ALL=2
+TLX1NB--TRDC	ALL=2
+TRB--HOXA	ALL=4
+TRD--PVT1	ALL=2
+ZFP36L1--IGHA2	DLBL=3

@@ -14,6 +14,14 @@ from the last complete release (Jul 2025), exported from BigQuery:
     WHERE Chromosome IN ("X","Y")
 They are used only if the main table itself has no X/Y rows.
 
+Optional --legacy file: fusion lines (GeneA--GeneB <tab> TumorType=n,...)
+from the earlier Mitelman summary (mitelman_db_recurrent_summary.txt) that
+are absent from the current RECAB. They are kept so these fusions remain
+Mitelman-annotated. Most have a non-coding partner (PVT1, MALAT1, MIR125B1),
+which the current Mitelman gene lists no longer carry. Counts in that file
+are Mitelman row counts, not case counts. A legacy pair already present in
+RECAB is skipped.
+
 Output (stdout), one line per fusion pair, no header:
     GeneA--GeneB <tab> TumorType=cases,TumorType=cases,...
 
@@ -22,6 +30,7 @@ are counted once per distinct (aberration, morphology, topography) and
 summed per tumor type. Tumor types are the morphology short names, with the
 topography short name appended (Morph:Topo) where RECAB gives one; spaces
 become underscores. Multi-gene entries (A::B::C) give adjacent pairs.
+A leading '+' (amplified fusion, e.g. +NUP214::ABL1) is dropped.
 """
 
 import sys, os, re, collections
@@ -44,10 +53,14 @@ def read_csv(path):
 
 
 def main():
-    if len(sys.argv) not in (2, 3):
-        sys.exit("usage: mitelman_recab_to_summary.py mitelman_db_dir/ [xy_rows_supplement.csv] > summary.tsv")
-    d = sys.argv[1]
-    xy_supplement = sys.argv[2] if len(sys.argv) == 3 else None
+    import argparse
+    ap = argparse.ArgumentParser(description="Summarize Mitelman RECAB gene fusions")
+    ap.add_argument("mitelman_db_dir")
+    ap.add_argument("xy_supplement", nargs="?", help="csv of X/Y RecurrentData rows")
+    ap.add_argument("--legacy", help="tsv of earlier Mitelman fusions to retain")
+    args = ap.parse_args()
+    d = args.mitelman_db_dir
+    xy_supplement = args.xy_supplement
 
     names = {}
     for r in read_table(os.path.join(d, "KODER.TXT.DATA")):
@@ -81,13 +94,29 @@ def main():
 
         pairs = set()
         for entry in r["Gene"].split(","):
-            genes = [g.strip() for g in entry.split("::") if g.strip()]
+            genes = [g.strip() for g in entry.strip().lstrip("+").split("::") if g.strip()]
             for a, b in zip(genes, genes[1:]):
                 pairs.add(f"{a}--{b}")
         for p in pairs:
             counts[p][label] += ncases
 
-    for fusion in sorted(counts):
+    legacy = {}
+    if args.legacy:
+        with open(args.legacy) as fh:
+            for line in fh:
+                if not line.strip() or line.startswith("#"):
+                    continue
+                fusion, annot = line.rstrip("\n").split("\t")[:2]
+                if fusion in counts:
+                    sys.stderr.write(f"legacy {fusion} already in RECAB; skipping\n")
+                else:
+                    legacy[fusion] = annot
+        sys.stderr.write(f"adding {len(legacy)} legacy fusions from {args.legacy}\n")
+
+    for fusion in sorted(set(counts) | set(legacy)):
+        if fusion in legacy:
+            print(f"{fusion}\t{legacy[fusion]}")
+            continue
         tt = counts[fusion]
         annot = ",".join(f"{t}={n}" for t, n in sorted(tt.items(), key=lambda x: (-x[1], x[0])))
         print(f"{fusion}\t{annot}")
