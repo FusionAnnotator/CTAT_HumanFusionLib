@@ -1,3 +1,16 @@
+## Unreleased - Dec 15, 2026  (shipped in the GRCh38 GENCODE v49 CTAT genome lib, Dec152026)
+
+- DepMap: fusions from DepMap Public 26Q3 (DepMap, Broad (2026). DepMap Public 26Q3. Dataset. depmap.org),
+  default model entries with FFPM >= 0.1; tag DepMap26Q3. Adds the missing DepMap loader.
+- Mitelman: rebuilt from the Oct 2026 recurrent chromosome aberrations table (RECAB), with chr X/Y rows
+  supplied from the Jul 2025 release (missing from later releases); 13 fusions from the earlier summary retained.
+- COSMIC removed. Former COSMIC fusions keep a free pass through other annotations; MARK4--ERCC2 added
+  to HaasMedCancer with its original citation.
+- ChimerKB: ChimerDB 4.1 added alongside the ChimerDB 3 list; gene names no longer uppercased.
+- Gene renames: every gene-pair annotation is also given under older and current gene symbols
+  (HGNC previous symbols and Ensembl ids across GENCODE v19-v49), so one lib serves all genome libs.
+
+
 ## Release v0.2.0 - April 2, 2019
 
 updated humanbodymap data based on GRCh38 search.
