@@ -23,7 +23,8 @@ sub load_data {
         my $geneA = $x[1];
         my $geneB = $x[3];
         
-        my $fusion = uc "$geneA--$geneB";
+        # no uc(): FusionAnnotator lookups are case-sensitive (e.g. C2orf44--ALK)
+        my $fusion = "$geneA--$geneB";
         $annotations_href->{$fusion}->{SIMPLE}->{"ChimerKB"} = 1;
     }
     close $fh;
