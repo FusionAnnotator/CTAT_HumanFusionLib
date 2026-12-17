@@ -1,4 +1,4 @@
-## Unreleased - Dec 15, 2026  (shipped in the GRCh38 GENCODE v49 CTAT genome lib, Dec152026)
+## Release v0.4.0 (Dec152026) - Dec 15, 2026  (shipped in the GRCh38 GENCODE v49 CTAT genome lib, Dec152026)
 
 - DepMap: fusions from DepMap Public 26Q3 (DepMap, Broad (2026). DepMap Public 26Q3. Dataset. depmap.org),
   default model entries with FFPM >= 0.1; tag DepMap26Q3. Adds the missing DepMap loader.
